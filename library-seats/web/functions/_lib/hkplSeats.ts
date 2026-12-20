@@ -82,7 +82,6 @@ const EXCLUDED_LIBRARY_CODES = new Set([
 ]);
 
 let memorySeats: CachedSeatsSnapshot | null = null;
-let inFlightSeats: Promise<CachedSeatsSnapshot> | null = null;
 
 function isExcludedLibrary(
   libraryCode: string,
@@ -375,12 +374,7 @@ export async function getLibrariesPayload(
 
     if (!snapshot) {
       try {
-        if (!inFlightSeats) {
-          inFlightSeats = fetchFreshSeatsSnapshot(env, nowUtcMs).finally(() => {
-            inFlightSeats = null;
-          });
-        }
-        snapshot = await inFlightSeats;
+        snapshot = await fetchFreshSeatsSnapshot(env, nowUtcMs);
         cacheStatus = 'MISS-LIVE';
       } catch (err) {
         if (staleCandidate) {

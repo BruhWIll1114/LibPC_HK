@@ -69,7 +69,6 @@ const EMPTY_HOURS_BUNDLE: HoursBundle = {
 };
 
 let memoryHours: HoursBundle | null = null;
-let inFlightHours: Promise<HoursBundle> | null = null;
 
 function isFreshHours(bundle: HoursBundle | null, nowUtcMs: number): boolean {
   if (!bundle) return false;
@@ -98,20 +97,11 @@ export async function getHoursBundle(
     }
   }
 
-  if (!inFlightHours) {
-    inFlightHours = fetchFreshHoursBundle(env, kvCandidate ?? memoryHours)
-      .then((bundle) => {
-        if (Object.keys(bundle.schedules).length > 0) {
-          memoryHours = bundle;
-        }
-        return bundle;
-      })
-      .finally(() => {
-        inFlightHours = null;
-      });
+  const bundle = await fetchFreshHoursBundle(env, kvCandidate ?? memoryHours);
+  if (Object.keys(bundle.schedules).length > 0) {
+    memoryHours = bundle;
   }
-
-  return inFlightHours;
+  return bundle;
 }
 
 async function fetchFreshHoursBundle(
