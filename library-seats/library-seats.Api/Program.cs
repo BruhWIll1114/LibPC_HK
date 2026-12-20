@@ -1,5 +1,7 @@
 using System.IO.Compression;
 using System.Net;
+using System.Net.Security;
+using System.Security.Authentication;
 using System.Threading.RateLimiting;
 using library_seats.Api.Data;
 using library_seats.Api.Dtos;
@@ -30,17 +32,33 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     }
 });
 
+static SocketsHttpHandler CreateGovHttpHandler() => new()
+{
+    AutomaticDecompression = DecompressionMethods.All,
+    PooledConnectionLifetime = TimeSpan.FromMinutes(2),
+    SslOptions = new SslClientAuthenticationOptions
+    {
+        EnabledSslProtocols = SslProtocols.Tls12
+    }
+};
+
 builder.Services.AddHttpClient<HkplClient>(client =>
 {
     client.BaseAddress = new Uri("https://sls.hkpl.gov.hk/");
     client.DefaultRequestHeaders.UserAgent.ParseAdd("HKLibPC-StudyApp/1.0");
+    client.DefaultRequestHeaders.Accept.ParseAdd("application/json");
+    client.DefaultRequestVersion = HttpVersion.Version11;
+    client.DefaultVersionPolicy = HttpVersionPolicy.RequestVersionExact;
     client.Timeout = TimeSpan.FromSeconds(30);
-});
+})
+.ConfigurePrimaryHttpMessageHandler(CreateGovHttpHandler);
+
 builder.Services.AddHttpClient("GovData", client =>
 {
     client.DefaultRequestHeaders.UserAgent.ParseAdd("HKLibPC-StudyApp/1.0");
     client.Timeout = TimeSpan.FromSeconds(30);
-});
+})
+.ConfigurePrimaryHttpMessageHandler(CreateGovHttpHandler);
 
 // Output caching with stampede protection, bounded memory limit, and tag-based eviction on sync
 builder.Services.AddOutputCache(options =>
