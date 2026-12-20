@@ -1,8 +1,8 @@
 # 圖電通 | LibPC
 
-香港公共圖書館電腦座位查詢系統，獨立開發的開放數據查詢工具，即時顯示全港約 72 間公共圖書館於**現時**及**下一時段**的可租借電腦數量。
+香港公共圖書館電腦座位查詢系統是獨立開發的開放數據查詢工具，即時顯示全港約 72 間公共圖書館於**現時**及**下一時段**的可租借電腦數量。
 
-HKPL Computer Seats Availability System，an independent open-data web app showing live available computers across ~72 Hong Kong Public Libraries (HKPL) branches for both the **current** and **next** hourly sessions.
+HKPL Computer Seats Availability System is an independent open-data web app showing live available computers across ~72 Hong Kong Public Libraries (HKPL) branches for both the **current** and **next** hourly sessions.
 
 > **免責聲明：** 本網站並非香港特別行政區政府、康樂及文化事務署或香港公共圖書館之官方網站。座位及開放時間僅供參考，實際情況及預約請以[香港公共圖書館官方電腦預約系統](https://sls.hkpl.gov.hk/computer-booking/tc/booking.html)為準。
 >
