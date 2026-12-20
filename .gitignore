@@ -1,0 +1,39 @@
+# Build outputs
+bin/
+obj/
+dist/
+dist-ssr/
+
+# Dependencies
+node_modules/
+
+# Local SQL Server instance data & databases
+MSSQL17.SQLEXPRESS/
+*.mdf
+*.ldf
+*.ndf
+
+*.db
+*.db-shm
+*.db-wal
+
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+*.local
+appsettings.Production.json
+
+TestResults/
+todo_list.txt
+
+# IDE & OS files
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

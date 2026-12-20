@@ -1,0 +1,11 @@
+**/bin
+**/obj
+web/
+library-seats.Tests/
+fixtures/
+.git
+*.md
+*.user
+*.suo
+appsettings.Development.json
+appsettings.Production.json

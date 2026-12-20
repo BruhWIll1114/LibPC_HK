@@ -1,0 +1,127 @@
+:root {
+  /* Palette A: Warm E-Ink (matched to Figma) */
+  --bg: #e5e3dc;
+  --surface: #e9e8e5;
+  --surface-closed: #d6d3ca;
+  --closed-scrim: rgba(214, 211, 202, 0.8);
+  --ink: #1a1a18;
+  --ink-title: #111214;
+  --ink-muted: #4e4c46;
+  --ink-subtle: #999791;
+  --border-closed: rgba(26, 26, 24, 0.25);
+  --accent: #c2410c;
+  --on-accent: #f7f6f2;
+  --on-closed-stamp: #d6d3ca;
+
+  --sans: 'Chiron Hei HK', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.5;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 640px) {
+  :root {
+    font-size: 16px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Show a sleek transparent-track scrollbar only in desktop web browsers (hidden on mobile & standalone apps) */
+@media (display-mode: browser) and (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100svh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(26, 26, 24, 0.28) transparent;
+    -ms-overflow-style: auto;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    #root {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+
+    #root::-webkit-scrollbar {
+      display: block;
+      width: 10px;
+      background: transparent;
+    }
+
+    #root::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #root::-webkit-scrollbar-thumb {
+      background: rgba(26, 26, 24, 0.28);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      border-radius: 999px;
+    }
+
+    #root::-webkit-scrollbar-thumb:hover {
+      background: rgba(194, 65, 12, 0.72);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
