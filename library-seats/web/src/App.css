@@ -976,8 +976,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1.5cqi;
-  flex-wrap: nowrap;
+  gap: 0.4cqi 1.5cqi;
+  flex-wrap: wrap;
   font-size: 5.5cqi;
   font-weight: 700;
   line-height: 1.15;
@@ -1009,6 +1009,8 @@
   position: relative;
   z-index: 3;
   width: 100%;
+  display: flex;
+  justify-content: center;
   margin: 3.4cqi 0 0;
   text-align: center;
   font-size: 11.7cqi;
@@ -1016,15 +1018,25 @@
   line-height: 1.15;
   letter-spacing: 0;
   color: var(--ink-title);
+}
+
+.library-card__title-inner {
+  display: inline-block;
+  flex-shrink: 0;
   white-space: nowrap;
+  transform-origin: center center;
+}
+
+.library-card__title--zh-8 {
+  font-size: 10.9cqi;
 }
 
 .library-card__title--zh-medium {
-  font-size: 10.4cqi;
+  font-size: 10.1cqi;
 }
 
 .library-card__title--zh-long {
-  font-size: 9.3cqi;
+  font-size: 9.1cqi;
 }
 
 /* Library name — English two-line split (Figma: 42px main + 18px sub) */
@@ -1038,14 +1050,15 @@
 }
 
 .library-card__title-main {
-  display: block;
-  max-width: 100%;
+  display: inline-block;
+  flex-shrink: 0;
   font-size: 10.5cqi;
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: 0.005em;
   color: var(--ink-title);
   white-space: nowrap;
+  transform-origin: center center;
 }
 
 .library-card__title-main--lg {
@@ -1081,10 +1094,11 @@
 
 .library-card__count-lockup {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   gap: 1.2cqi;
-  max-width: 100%;
+  transform-origin: center center;
 }
 
 .library-card__count-lockup--en {
@@ -1155,6 +1169,7 @@
 
 .library-card__closed-stamp {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   background: var(--accent);
@@ -1165,6 +1180,8 @@
   letter-spacing: 0;
   min-height: 18cqi;
   padding: 1.6cqi 2.2cqi;
+  white-space: nowrap;
+  transform-origin: center center;
   user-select: none;
 }
 
@@ -1177,8 +1194,8 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1.5cqi;
-  flex-wrap: nowrap;
+  gap: 0.4cqi 1.5cqi;
+  flex-wrap: wrap;
   font-size: 3.5cqi;
   font-weight: 700;
   line-height: 1.15;
@@ -1201,25 +1218,6 @@
 
 .library-card__updated--stale {
   color: var(--accent);
-}
-
-/* Extra-narrow phone card safeguard */
-@container lib-card (max-width: 300px) {
-  .library-card__top,
-  .library-card__footer {
-    flex-wrap: wrap;
-  }
-
-  .library-card__count-lockup {
-    flex-wrap: wrap;
-    row-gap: 0.2rem;
-  }
-
-  .library-card__count-prefix,
-  .library-card__count-suffix {
-    align-self: baseline;
-    padding: 0;
-  }
 }
 
 /* Detail Modal */
@@ -1581,9 +1579,10 @@
 .modal-period__header {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: clamp(8px, 2cqi, 14px);
+  gap: 0.2rem clamp(8px, 2cqi, 14px);
 }
 
 .modal-period__heading-group {
@@ -1812,7 +1811,8 @@
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  column-gap: 0.25em;
   word-break: keep-all;
 }
 
@@ -1850,6 +1850,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
   gap: clamp(4px, 0.7cqi, 7px);
   min-height: clamp(50px, 10.6cqi, 90px);
   padding: clamp(6px, 1.1cqi, 10px) clamp(10px, 1.7cqi, 16px) clamp(6px, 1.1cqi, 10px) clamp(12px, 2cqi, 18px);

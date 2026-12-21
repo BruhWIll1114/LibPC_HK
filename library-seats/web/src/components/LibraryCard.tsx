@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { useAutoFitScale } from '../hooks/useAutoFitScale';
 import {
   MESSAGES,
   formatDistrictName,
@@ -54,7 +56,9 @@ export function LibraryCard({
       ? 'library-card__title--zh-long'
       : displayName.length === 9
         ? 'library-card__title--zh-medium'
-        : ''
+        : displayName.length === 8
+          ? 'library-card__title--zh-8'
+          : ''
     : '';
 
   const enMainLengthClass = enTitle
@@ -64,6 +68,18 @@ export function LibraryCard({
         ? 'library-card__title-main--lg'
         : ''
     : '';
+
+  const titleContainerRef = useRef<HTMLSpanElement>(null);
+  const titleContentRef = useRef<HTMLSpanElement>(null);
+  const heroContainerRef = useRef<HTMLSpanElement>(null);
+  const heroContentRef = useRef<HTMLSpanElement>(null);
+
+  useAutoFitScale(titleContainerRef, titleContentRef, `${locale}:${displayName}`);
+  useAutoFitScale(
+    heroContainerRef,
+    heroContentRef,
+    `${locale}:${library.isOpen ? library.totalFreeSeats : 'closed'}`,
+  );
 
   const cardClasses = [
     'library-card',
@@ -126,8 +142,12 @@ export function LibraryCard({
         </span>
 
         {enTitle ? (
-          <span className="library-card__title library-card__title--en">
+          <span
+            ref={titleContainerRef}
+            className="library-card__title library-card__title--en"
+          >
             <span
+              ref={titleContentRef}
               className={['library-card__title-main', enMainLengthClass]
                 .filter(Boolean)
                 .join(' ')}
@@ -140,18 +160,24 @@ export function LibraryCard({
           </span>
         ) : (
           <span
+            ref={titleContainerRef}
             className={['library-card__title', zhLengthClass]
               .filter(Boolean)
               .join(' ')}
           >
-            {displayName}
+            <span ref={titleContentRef} className="library-card__title-inner">
+              {displayName}
+            </span>
           </span>
         )}
 
-        <span className="library-card__hero">
+        <span ref={heroContainerRef} className="library-card__hero">
           {library.isOpen ? (
             locale === 'en' ? (
-              <span className="library-card__count-lockup library-card__count-lockup--en">
+              <span
+                ref={heroContentRef}
+                className="library-card__count-lockup library-card__count-lockup--en"
+              >
                 <span
                   className={`library-card__count ${
                     library.totalFreeSeats === 0
@@ -167,7 +193,7 @@ export function LibraryCard({
                 </span>
               </span>
             ) : (
-              <span className="library-card__count-lockup">
+              <span ref={heroContentRef} className="library-card__count-lockup">
                 <span className="library-card__count-prefix">
                   {t.countPrefix}
                 </span>
@@ -192,7 +218,9 @@ export function LibraryCard({
               </span>
             )
           ) : (
-            <span className="library-card__closed-stamp">{t.closedStamp}</span>
+            <span ref={heroContentRef} className="library-card__closed-stamp">
+              {t.closedStamp}
+            </span>
           )}
         </span>
 
