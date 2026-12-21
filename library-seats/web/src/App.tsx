@@ -583,45 +583,52 @@ function App() {
 
       <footer className="app-footer">
         <div className="app-footer__links">
-          <button
-            type="button"
-            className="app-footer__policy-btn"
-            onClick={() => setShowSourcesModal(true)}
+          <div className="app-footer__group">
+            <button
+              type="button"
+              className="app-footer__policy-btn"
+              onClick={() => setShowSourcesModal(true)}
+            >
+              {t.footerSourcesLabel}
+            </button>
+            <span className="app-footer__sep" aria-hidden="true">
+              ·
+            </span>
+            <button
+              type="button"
+              className="app-footer__policy-btn"
+              onClick={() => setShowPrivacyModal(true)}
+            >
+              {t.footerPrivacyLabel}
+            </button>
+          </div>
+          <span
+            className="app-footer__sep app-footer__sep--group"
+            aria-hidden="true"
           >
-            {t.footerSourcesLabel}
-          </button>
-          <span className="app-footer__sep" aria-hidden="true">
             ·
           </span>
-          <button
-            type="button"
-            className="app-footer__policy-btn"
-            onClick={() => setShowPrivacyModal(true)}
-          >
-            {t.footerPrivacyLabel}
-          </button>
-          <span className="app-footer__sep" aria-hidden="true">
-            ·
-          </span>
-          <a
-            href={GITHUB_REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="app-footer__link"
-            aria-label={t.footerGithubAria}
-          >
-            {t.footerGithubLabel}
-          </a>
-          <span className="app-footer__sep" aria-hidden="true">
-            ·
-          </span>
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="app-footer__link"
-            aria-label={t.footerContactAria}
-          >
-            {CONTACT_EMAIL}
-          </a>
+          <div className="app-footer__group">
+            <a
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="app-footer__link"
+              aria-label={t.footerGithubAria}
+            >
+              {t.footerGithubLabel}
+            </a>
+            <span className="app-footer__sep" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="app-footer__link"
+              aria-label={t.footerContactAria}
+            >
+              {CONTACT_EMAIL}
+            </a>
+          </div>
         </div>
 
         <div className="app-footer__meta">
