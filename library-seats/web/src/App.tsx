@@ -161,15 +161,23 @@ function App() {
       setBackgroundReloadTick((tick) => tick + 1);
     }
 
+    function handlePageShow(event: PageTransitionEvent) {
+      if (event.persisted) {
+        refreshIfStaleOnFocus();
+      }
+    }
+
     document.addEventListener('visibilitychange', refreshIfStaleOnFocus);
     window.addEventListener('focus', refreshIfStaleOnFocus);
     window.addEventListener('online', handleOnline);
+    window.addEventListener('pageshow', handlePageShow);
 
     return () => {
       window.clearTimeout(timerId);
       document.removeEventListener('visibilitychange', refreshIfStaleOnFocus);
       window.removeEventListener('focus', refreshIfStaleOnFocus);
       window.removeEventListener('online', handleOnline);
+      window.removeEventListener('pageshow', handlePageShow);
     };
   }, []);
 

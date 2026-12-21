@@ -176,7 +176,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     emptyNoPcType: '請在「電腦種類」選擇最少一項。',
     resetFilters: '重設',
     staleBannerTitle: '資料可能較舊：',
-    staleBannerBody: '部分圖書館超過 15 分鐘未更新，現顯示最後已知數量。',
+    staleBannerBody: '部分圖書館超過 20 分鐘未更新，現顯示最後已知數量。',
     librariesAria: '圖書館列表',
     openStatus: '開放中',
     closedStatus: '閉館中',
@@ -313,7 +313,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     resetFilters: 'RESET',
     staleBannerTitle: 'Stale data: ',
     staleBannerBody:
-      'One or more libraries have not updated in over 15 minutes. Showing the last known counts.',
+      'One or more libraries have not updated in over 20 minutes. Showing the last known counts.',
     librariesAria: 'Libraries',
     openStatus: 'Open',
     closedStatus: 'Closed',

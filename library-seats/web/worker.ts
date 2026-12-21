@@ -14,10 +14,6 @@ interface ExecutionContext {
   waitUntil: (promise: Promise<unknown>) => void;
 }
 
-interface WorkersCacheStorage {
-  default?: Cache;
-}
-
 const API_SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
   ['X-Content-Type-Options', 'nosniff'],
   ['X-Frame-Options', 'DENY'],
@@ -29,43 +25,16 @@ const API_SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
   ['Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'"],
 ];
 
-function withApiSecurityHeaders(
-  response: Response,
-  extraHeaders?: ReadonlyArray<readonly [string, string]>,
-): Response {
+function withApiSecurityHeaders(response: Response): Response {
   const headers = new Headers(response.headers);
   for (const [name, value] of API_SECURITY_HEADERS) {
     headers.set(name, value);
-  }
-  if (extraHeaders) {
-    for (const [name, value] of extraHeaders) {
-      headers.set(name, value);
-    }
   }
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,
     headers,
   });
-}
-
-function getDefaultCache(): Cache | null {
-  if (typeof caches === 'undefined') return null;
-  return (caches as unknown as WorkersCacheStorage).default ?? null;
-}
-
-function buildLibrariesCacheKey(url: URL): Request | null {
-  const rawDistrict = url.searchParams.get('district');
-  if (rawDistrict !== null && rawDistrict.length > 64) {
-    return null;
-  }
-
-  const cacheUrl = new URL('/api/libraries', url.origin);
-  const trimmedDistrict = rawDistrict?.trim();
-  if (trimmedDistrict) {
-    cacheUrl.searchParams.set('district', trimmedDistrict);
-  }
-  return new Request(cacheUrl.toString(), { method: 'GET' });
 }
 
 export default {
@@ -82,35 +51,7 @@ export default {
     };
 
     if (url.pathname === '/api/libraries') {
-      const edgeCache = request.method === 'GET' ? getDefaultCache() : null;
-      const cacheKey = edgeCache ? buildLibrariesCacheKey(url) : null;
-
-      if (edgeCache && cacheKey) {
-        try {
-          const cached = await edgeCache.match(cacheKey);
-          if (cached) {
-            return withApiSecurityHeaders(cached, [
-              ['X-LibPC-Cache', 'HIT-EDGE'],
-            ]);
-          }
-        } catch {
-          // Non-fatal; proceed to origin handler
-        }
-      }
-
-      const response = withApiSecurityHeaders(
-        await onLibrariesRequest(context),
-      );
-
-      if (edgeCache && cacheKey && response.status === 200) {
-        try {
-          ctx.waitUntil(edgeCache.put(cacheKey, response.clone()));
-        } catch {
-          // Non-fatal; response is still returned directly
-        }
-      }
-
-      return response;
+      return withApiSecurityHeaders(await onLibrariesRequest(context));
     }
 
     if (url.pathname === '/api/health') {

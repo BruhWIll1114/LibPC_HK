@@ -44,7 +44,7 @@ export async function onRequest(
       status: 200,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=30',
+        'Cache-Control': 'private, no-cache, no-store, must-revalidate',
         'X-LibPC-Cache': cacheStatus,
         'X-Content-Type-Options': 'nosniff',
       },

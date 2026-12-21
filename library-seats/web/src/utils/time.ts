@@ -1,6 +1,6 @@
 import type { Locale } from '../i18n/translations';
 
-const STALE_THRESHOLD_MINUTES = 15;
+const STALE_THRESHOLD_MINUTES = 20;
 
 export function parseHkTime(value: string | null | undefined): Date | null {
   if (!value) {
