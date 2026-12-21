@@ -101,6 +101,7 @@ export interface Messages {
   modalPeriodAvailableSuffix: string;
   modalCurrentPeriodFallback: string;
   modalNextPeriodFallback: string;
+  modalNextPeriodUpdating: string;
   modalExpandNextPeriod: string;
   modalCollapseNextPeriod: string;
   modalNoGroupsOpen: string;
@@ -206,6 +207,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     modalPeriodAvailableSuffix: '可用',
     modalCurrentPeriodFallback: '現時可用',
     modalNextPeriodFallback: '陣間可用',
+    modalNextPeriodUpdating: '下一時段資料更新中…',
     modalExpandNextPeriod: '展開下一時段詳情',
     modalCollapseNextPeriod: '收合下一時段詳情',
     modalNoGroupsOpen: '暫無分區電腦座位明細',
@@ -347,6 +349,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     modalPeriodAvailableSuffix: 'Available',
     modalCurrentPeriodFallback: 'Available Now',
     modalNextPeriodFallback: 'Next Period Available',
+    modalNextPeriodUpdating: 'Next period updating…',
     modalExpandNextPeriod: 'Expand next period details',
     modalCollapseNextPeriod: 'Collapse next period details',
     modalNoGroupsOpen: 'No workstation group breakdown available.',

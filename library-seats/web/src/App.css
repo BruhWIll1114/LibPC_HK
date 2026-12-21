@@ -1561,6 +1561,24 @@
   margin-top: clamp(10px, 3.2cqi, 20px);
 }
 
+.modal-period--updating {
+  border-style: dashed;
+  border-color: var(--border-closed);
+  padding: clamp(11px, 2.8cqi, 18px) clamp(14px, 4.4cqi, 26px);
+}
+
+.modal-period__updating-text {
+  font-size: clamp(11px, 2.9cqi, 16.5px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.modal--en .modal-period__updating-text {
+  font-size: clamp(10.5px, 2.5cqi, 14.5px);
+}
+
 .modal-period__trigger {
   width: 100%;
   border: none;

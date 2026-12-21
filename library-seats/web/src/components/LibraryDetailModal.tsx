@@ -9,7 +9,12 @@ import {
 } from '../i18n/translations';
 import type { LibrarySummary, WorkstationGroupSummary } from '../types/library';
 import type { FilteredPeriodResult } from '../utils/pcTypes';
-import { formatSessionRange, formatUpdatedAgo, isStale } from '../utils/time';
+import {
+  formatSessionRange,
+  formatUpdatedAgo,
+  isStale,
+  parseHkTime,
+} from '../utils/time';
 
 interface LibraryDetailModalProps {
   library: LibrarySummary;
@@ -126,6 +131,13 @@ export function LibraryDetailModal({
   const nextRange = nextPeriod
     ? formatSessionRange(nextPeriod.sessionStart, nextPeriod.sessionEnd, locale)
     : null;
+  const sessionEndTime = parseHkTime(library.sessionEnd);
+  const closingTime = parseHkTime(library.closingAt);
+  const isNextPeriodUpdating =
+    !nextPeriod &&
+    sessionEndTime !== null &&
+    closingTime !== null &&
+    sessionEndTime.getTime() < closingTime.getTime();
 
   useEffect(() => {
     closeButtonRef.current?.focus();
@@ -232,7 +244,7 @@ export function LibraryDetailModal({
                 </div>
               </section>
 
-              {nextPeriod && (
+              {nextPeriod ? (
                 <section
                   className={`modal-period modal-period--next ${
                     isNextExpanded ? 'modal-period--expanded' : ''
@@ -302,6 +314,18 @@ export function LibraryDetailModal({
                     <PeriodChevron up={isNextExpanded} />
                   </button>
                 </section>
+              ) : (
+                isNextPeriodUpdating && (
+                  <section
+                    className="modal-period modal-period--next modal-period--updating"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <p className="modal-period__updating-text">
+                      {t.modalNextPeriodUpdating}
+                    </p>
+                  </section>
+                )
               )}
             </>
           ) : (
