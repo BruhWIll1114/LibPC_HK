@@ -416,7 +416,7 @@ function App() {
             <h1 className="app-tagline">{t.appSubtitle}</h1>
             <img
               src={libpcLogo}
-              alt="LibPC"
+              alt="HKLibPC"
               className="app-header__logo"
               width={160}
               height={160}

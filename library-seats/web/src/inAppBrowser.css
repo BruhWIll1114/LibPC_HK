@@ -1,0 +1,352 @@
+/* ==========================================================================
+   In-App Browser Overrides (Threads, Instagram, Facebook, Android WebView)
+   --------------------------------------------------------------------------
+   Strictly scoped under :root.in-app-browser so regular browsers (Chrome,
+   Safari, Firefox, Edge, Samsung Internet, installed PWAs) remain 100%
+   unchanged.
+
+   Android System WebView applies OS font scaling (WebSettings.setTextZoom)
+   to all CSS font-size declarations (including px and cqi) while ignoring
+   text-size-adjust: 100% and leaving box heights, padding, and aspect-ratio
+   unscaled. When :root.in-app-browser--zoomed is active, font sizes are
+   normalized by the measured --iab-text-zoom factor so card ratios, header
+   single-line tagline, controls, and modals match the regular browser design.
+   ========================================================================== */
+
+:root.in-app-browser .app {
+  padding-bottom: calc(
+    clamp(1.25rem, 3.5vw, 2.5rem) + env(safe-area-inset-bottom, 0px)
+  );
+}
+
+/* Root font-size normalization (keeps 1rem true when WebView scales :root) */
+:root.in-app-browser--zoomed {
+  font-size: calc(18px / var(--iab-root-zoom, 1));
+}
+
+@media (max-width: 640px) {
+  :root.in-app-browser--zoomed {
+    font-size: calc(16px / var(--iab-root-zoom, 1));
+  }
+}
+
+/* Header & Toolbar */
+:root.in-app-browser--zoomed .app-tagline {
+  font-size: calc(clamp(13px, 4.75cqi, 32px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .app--en .app-tagline {
+  font-size: calc(clamp(13px, 3.73cqi, 22px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .search-box__prefix,
+:root.in-app-browser--zoomed .search-box__input,
+:root.in-app-browser--zoomed .search-box__placeholder {
+  font-size: calc(clamp(16px, 6.4cqi, 40px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .search-box__clear {
+  font-size: calc(1.5rem / var(--iab-rem-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .filter-trigger,
+:root.in-app-browser--zoomed .lang-btn {
+  font-size: calc(clamp(14px, 6cqi, 38px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .app--en .filter-trigger {
+  font-size: calc(clamp(12px, 4.4cqi, 30px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .app--en .filter-trigger--compact-en {
+  font-size: calc(clamp(11px, 3cqi, 20px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .dropdown-panel__option {
+  font-size: calc(clamp(15px, 3.6cqi, 21px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .multiselect__preset-btn {
+  font-size: calc(clamp(14px, 3.6cqi, 17px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .app--zh .multiselect__preset-btn {
+  font-size: calc(clamp(15px, 4cqi, 18px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .multiselect__group-heading {
+  font-size: calc(clamp(12px, 3cqi, 14px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .multiselect__option-label {
+  font-size: calc(clamp(15px, 3.8cqi, 18px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .app--zh .multiselect__option-label {
+  font-size: calc(clamp(17px, 4.4cqi, 21px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .multiselect__option-desc {
+  font-size: calc(clamp(12px, 2.9cqi, 14px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .app--zh .multiselect__option-desc {
+  font-size: calc(clamp(13px, 3.3cqi, 15px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .ctrl-btn {
+  font-size: calc(0.98rem / var(--iab-rem-text-zoom, 1));
+}
+
+/* Tablet / Foldable wide-screen in-app browsers */
+@media (min-width: 900px) {
+  :root.in-app-browser--zoomed .app-tagline {
+    font-size: calc(28px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .app--en .app-tagline {
+    font-size: calc(22px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .search-box__prefix,
+  :root.in-app-browser--zoomed .search-box__input,
+  :root.in-app-browser--zoomed .search-box__placeholder,
+  :root.in-app-browser--zoomed .filter-trigger,
+  :root.in-app-browser--zoomed .lang-btn,
+  :root.in-app-browser--zoomed .app--en .search-box__prefix,
+  :root.in-app-browser--zoomed .app--en .search-box__input,
+  :root.in-app-browser--zoomed .app--en .search-box__placeholder,
+  :root.in-app-browser--zoomed .app--en .lang-btn {
+    font-size: calc(26px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .app--en .filter-trigger {
+    font-size: calc(22px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .app--en .filter-trigger--compact-en {
+    font-size: calc(18px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .dropdown-panel__option {
+    font-size: calc(18px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .multiselect__preset-btn,
+  :root.in-app-browser--zoomed .app--zh .multiselect__preset-btn {
+    font-size: calc(16px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .multiselect__group-heading {
+    font-size: calc(13px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .multiselect__option-label {
+    font-size: calc(17px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .app--zh .multiselect__option-label {
+    font-size: calc(19px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .multiselect__option-desc {
+    font-size: calc(13px / var(--iab-text-zoom, 1));
+  }
+
+  :root.in-app-browser--zoomed .app--zh .multiselect__option-desc {
+    font-size: calc(14px / var(--iab-text-zoom, 1));
+  }
+}
+
+/* Status boxes & Stale banner */
+:root.in-app-browser--zoomed .state-box {
+  font-size: calc(1.02rem / var(--iab-rem-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .stale-banner {
+  font-size: calc(0.96rem / var(--iab-rem-text-zoom, 1));
+}
+
+/* Library Cards (restores exact 400:224 poster proportions) */
+:root.in-app-browser--zoomed .library-card__top {
+  font-size: calc(5.5cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card--en .library-card__top {
+  font-size: calc(4.5cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__title {
+  font-size: calc(11.7cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__title--zh-8 {
+  font-size: calc(10.9cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__title--zh-medium {
+  font-size: calc(10.1cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__title--zh-long {
+  font-size: calc(9.1cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__title-main {
+  font-size: calc(10.5cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__title-main--lg {
+  font-size: calc(8.3cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__title-main--xl {
+  font-size: calc(6.8cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__title-sub {
+  font-size: calc(4.5cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__count-prefix,
+:root.in-app-browser--zoomed .library-card__count-suffix {
+  font-size: calc(5.5cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__count,
+:root.in-app-browser--zoomed .library-card--en .library-card__count {
+  font-size: calc(25cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__count--triple {
+  font-size: calc(21cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__count-suffix-stack {
+  font-size: calc(4.5cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__closed-stamp {
+  font-size: calc(12cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card__footer {
+  font-size: calc(3.5cqi / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .library-card--en .library-card__footer {
+  font-size: calc(3cqi / var(--iab-text-zoom, 1));
+}
+
+/* Modals (Detail, Sources, Privacy) */
+:root.in-app-browser--zoomed .modal__title {
+  font-size: calc(clamp(21px, 5.3cqi, 45px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal__address,
+:root.in-app-browser--zoomed .modal__address-link {
+  font-size: calc(clamp(12.5px, 2.35cqi, 20px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--detail .modal__title {
+  font-size: calc(clamp(20px, 6.2cqi, 36px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--detail .modal__title--zh-long {
+  font-size: calc(clamp(18px, 5.4cqi, 31px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--detail.modal--en .modal__title {
+  font-size: calc(clamp(18px, 5.1cqi, 30px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--detail .modal__address-link,
+:root.in-app-browser--zoomed .modal--detail .modal__address {
+  font-size: calc(clamp(11.5px, 2.95cqi, 17px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--detail.modal--en .modal__address-link,
+:root.in-app-browser--zoomed .modal--detail.modal--en .modal__address {
+  font-size: calc(clamp(11px, 2.5cqi, 14.5px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal-period__heading,
+:root.in-app-browser--zoomed .modal__closed-heading {
+  font-size: calc(clamp(14.5px, 4.9cqi, 28px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--en .modal-period__heading,
+:root.in-app-browser--zoomed .modal--en .modal__closed-heading {
+  font-size: calc(clamp(13.5px, 3.9cqi, 22px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal-period__sub {
+  font-size: calc(clamp(11px, 2.9cqi, 16.5px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--en .modal-period__sub {
+  font-size: calc(clamp(10.5px, 2.5cqi, 14.5px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal-period__total {
+  font-size: calc(clamp(17px, 5.1cqi, 29px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--en .modal-period__total {
+  font-size: calc(clamp(15px, 4.1cqi, 24px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal-period__group-heading {
+  font-size: calc(clamp(11px, 2.85cqi, 16.5px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--en .modal-period__group-heading {
+  font-size: calc(clamp(10.5px, 2.5cqi, 14.5px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal-period__item,
+:root.in-app-browser--zoomed .modal__hours-list {
+  font-size: calc(clamp(13.5px, 4cqi, 23px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--en .modal-period__item,
+:root.in-app-browser--zoomed .modal--en .modal__hours-list {
+  font-size: calc(clamp(12.5px, 3.3cqi, 18.5px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal__book-btn {
+  font-size: calc(clamp(26px, 7.8cqi, 66px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--detail .modal__book-btn {
+  font-size: calc(clamp(22px, 8.8cqi, 50px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--en .modal__book-btn {
+  font-size: calc(clamp(21px, 4.9cqi, 42px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal--detail.modal--en .modal__book-btn {
+  font-size: calc(clamp(17px, 5.4cqi, 32px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .modal__footer {
+  font-size: calc(clamp(11px, 1.65cqi, 14.5px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .policy-modal__heading {
+  font-size: calc(clamp(14px, 2.35cqi, 19px) / var(--iab-text-zoom, 1));
+}
+
+:root.in-app-browser--zoomed .policy-modal__text {
+  font-size: calc(clamp(13px, 2.05cqi, 16px) / var(--iab-text-zoom, 1));
+}
+
+/* App Footer */
+:root.in-app-browser--zoomed .app-footer {
+  font-size: clamp(
+    calc(0.75rem / var(--iab-rem-text-zoom, 1)),
+    calc(2.3vw / var(--iab-text-zoom, 1)),
+    calc(0.84rem / var(--iab-rem-text-zoom, 1))
+  );
+}

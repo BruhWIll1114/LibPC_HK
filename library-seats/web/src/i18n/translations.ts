@@ -119,9 +119,9 @@ export interface Messages {
 
 export const MESSAGES: Record<Locale, Messages> = {
   'zh-HK': {
-    pageTitle: '香港公共圖書館電腦座位',
-    appTitle: '香港公共圖書館電腦座位',
-    appSubtitle: '查看香港各區圖書館現時可租借電腦數量',
+    pageTitle: '圖電通 - 香港公共圖書館電腦設施查詢系統',
+    appTitle: '圖電通 - 香港公共圖書館電腦設施查詢系統',
+    appSubtitle: '圖電通 - 香港公共圖書館電腦設施查詢系統',
     searchPrefix: '搜尋',
     searchPlaceholder: '圖書館',
     searchAria: '搜尋圖書館名稱（支援英文、繁體及簡體中文）',
@@ -255,9 +255,9 @@ export const MESSAGES: Record<Locale, Messages> = {
     footerContactAria: '聯絡電郵：contact@hklibpc.com',
   },
   en: {
-    pageTitle: 'HKPL Computer Seats',
-    appTitle: 'HKPL Computer Seats',
-    appSubtitle: 'Live Available Computers Across HK Public Libraries',
+    pageTitle: 'HKLibPC - HKPL Computer Facilities Enquiry System',
+    appTitle: 'HKLibPC - HKPL Computer Facilities Enquiry System',
+    appSubtitle: 'HKLibPC - HKPL Computer Facilities Enquiry System',
     searchPrefix: 'Search',
     searchPlaceholder: 'Library',
     searchAria: 'Search library name in English, Traditional, or Simplified Chinese',

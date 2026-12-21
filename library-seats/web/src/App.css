@@ -31,10 +31,10 @@
   gap: clamp(8px, 2cqi, 16px);
 }
 
-/* Figma tagline: zh 32px = 5.4cqi; en 22px = 3.73cqi on 590px width */
+/* Figma tagline: scaled cleanly to fit single-line brand title on mobile */
 .app-tagline {
   min-width: 0;
-  font-size: clamp(14px, 5.1cqi, 32px);
+  font-size: clamp(13px, 4.75cqi, 32px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0;

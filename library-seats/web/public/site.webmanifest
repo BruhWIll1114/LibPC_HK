@@ -1,6 +1,6 @@
 {
-  "name": "香港公共圖書館電腦座位查詢系統 | HKPL Computer Seats Availability System",
-  "short_name": "圖電通 | LibPC",
+  "name": "圖電通 - 香港公共圖書館電腦設施查詢系統 | HKLibPC - HKPL Computer Facilities Enquiry System",
+  "short_name": "圖電通 | HKLibPC",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#e5e3dc",
