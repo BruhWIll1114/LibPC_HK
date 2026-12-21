@@ -112,6 +112,9 @@ export interface Messages {
   footerPrivacyLabel: string;
   privacyTitle: string;
   privacySections: readonly PrivacySection[];
+  footerGithubLabel: string;
+  footerGithubAria: string;
+  footerContactAria: string;
 }
 
 export const MESSAGES: Record<Locale, Messages> = {
@@ -247,6 +250,9 @@ export const MESSAGES: Record<Locale, Messages> = {
         body: '點擊圖書館地址（Google 地圖）或「預約電腦設施」（香港公共圖書館）將開啟第三方外部網站，其內容及私隱政策均由相關機構負責。',
       },
     ],
+    footerGithubLabel: 'GitHub',
+    footerGithubAria: '在 GitHub 查看原始碼',
+    footerContactAria: '聯絡電郵：contact@hklibpc.com',
   },
   en: {
     pageTitle: 'HKPL Computer Seats',
@@ -388,6 +394,9 @@ export const MESSAGES: Record<Locale, Messages> = {
         body: 'Links to Google Maps and the HKPL computer booking portal open external third-party websites governed by their own terms and privacy policies.',
       },
     ],
+    footerGithubLabel: 'GitHub',
+    footerGithubAria: 'View source code on GitHub',
+    footerContactAria: 'Contact email: contact@hklibpc.com',
   },
 };
 
