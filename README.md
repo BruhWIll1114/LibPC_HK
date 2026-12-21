@@ -23,9 +23,8 @@ HKPL Computer Seats Availability System is an independent open-data web app show
 
 ## 技術架構 / Tech Stack
 
-- **Backend:** ASP.NET Core 10 Minimal APIs, EF Core 10 (SQL Server LocalDB locally; SQLite in Linux containers), output caching, and rate limiting
+- **Deployment & API:** Cloudflare Workers with Static Assets and Workers KV (`SEATS_KV` caching HKPL seat snapshots and opening hours)
 - **Frontend:** React 19, TypeScript, Vite 8
-- **Testing:** xUnit (offline fixture tests and in-memory SQLite integration test)
 
 ---
 
@@ -40,20 +39,19 @@ HKPL Computer Seats Availability System is an independent open-data web app show
 ## 專案結構 / Project Structure
 
 ```text
-library-seats.slnx
-library-seats/
-├── Dockerfile                  # Backend container build
-├── fixtures/
-│   └── hkpl-sample.json        # Offline test fixture
-├── library-seats.Api/
-│   ├── Data/                   # DB context, entities & static coordinates
-│   ├── Dtos/                   # Data transfer objects
-│   ├── Migrations/             # EF Core migrations
-│   ├── Services/               # Sync, hours & polling services
-│   └── Program.cs              # API entry point & middleware
-├── library-seats.Tests/        # Unit & integration tests
-└── web/
-    ├── functions/api/[[path]].ts  # API proxy function
-    ├── public/_headers            # Security & cache headers
-    └── src/                       # React + TypeScript UI
+library-seats/web/
+├── worker.ts                  # Cloudflare Worker entry (/api/* + static assets)
+├── wrangler.jsonc             # Cloudflare Worker & KV binding config
+├── functions/
+│   ├── api/                   # /api/libraries & /api/health handlers
+│   └── _lib/                  # HKPL seats, opening hours & coordinates helpers
+├── public/_headers            # Static asset security & cache headers
+└── src/                       # React + TypeScript UI
 ```
+
+---
+
+## 授權條款 / License
+
+本專案採用 [MIT License](LICENSE) 授權。  
+This project is licensed under the [MIT License](LICENSE).

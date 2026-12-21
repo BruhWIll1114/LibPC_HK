@@ -3,6 +3,7 @@ bin/
 obj/
 dist/
 dist-ssr/
+.wrangler/
 
 # Dependencies
 node_modules/
@@ -37,3 +38,12 @@ todo_list.txt
 Thumbs.db
 *.log
 npm-debug.log*
+
+# Legacy ASP.NET backend & local tooling (kept locally, untracked on GitHub)
+library-seats.slnx
+library-seats/Dockerfile
+library-seats/.dockerignore
+library-seats/fixtures/
+library-seats/library-seats.Api/
+library-seats/library-seats.Tests/
+.github/modernize/

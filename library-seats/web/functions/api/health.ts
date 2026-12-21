@@ -8,6 +8,7 @@ export function onRequest(context: PagesFunctionContext): Response {
       status: 405,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
         Allow: 'GET, HEAD',
       },
     });
@@ -19,7 +20,7 @@ export function onRequest(context: PagesFunctionContext): Response {
       : JSON.stringify({
           status: 'ok',
           utcNow: new Date().toISOString(),
-          runtime: 'cloudflare-pages',
+          runtime: 'cloudflare-workers',
           kvBound: Boolean(env.SEATS_KV),
         });
 

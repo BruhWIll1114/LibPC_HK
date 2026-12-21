@@ -1964,7 +1964,9 @@
   white-space: nowrap;
 }
 
-.app-footer__policy-btn {
+.app-footer__policy-btn,
+.app-footer__link {
+  display: inline-block;
   padding: 0;
   border: none;
   background: transparent;
@@ -1978,12 +1980,14 @@
   transition: color 0.12s ease, text-decoration-color 0.12s ease, transform 0.08s ease;
 }
 
-.app-footer__policy-btn:hover {
+.app-footer__policy-btn:hover,
+.app-footer__link:hover {
   color: var(--accent);
   text-decoration-color: var(--accent);
 }
 
-.app-footer__policy-btn:active {
+.app-footer__policy-btn:active,
+.app-footer__link:active {
   transform: translateY(1px);
 }
 
@@ -2069,7 +2073,8 @@
   .modal-period__chevron,
   .search-box,
   .search-box__clear,
-  .app-footer__policy-btn {
+  .app-footer__policy-btn,
+  .app-footer__link {
     transition: none;
   }
 
@@ -2098,7 +2103,8 @@
   .modal__close:active,
   .modal__book-btn:active,
   .search-box__clear:active,
-  .app-footer__policy-btn:active {
+  .app-footer__policy-btn:active,
+  .app-footer__link:active {
     transform: none;
   }
 }

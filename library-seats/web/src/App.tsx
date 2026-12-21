@@ -37,6 +37,8 @@ interface DistrictOption {
 const AUTO_REFRESH_INTERVAL_MS = 120_000;
 const AUTO_REFRESH_JITTER_MS = 15_000;
 const VISIBILITY_REFRESH_MIN_AGE_MS = 60_000;
+const GITHUB_REPO_URL = 'https://github.com/BruhWIll1114/LibPC_HK';
+const CONTACT_EMAIL = 'contact@hklibpc.com';
 
 const EXCLUDED_LIBRARY_CODES = new Set([
   'MOCK',
@@ -598,6 +600,28 @@ function App() {
           >
             {t.footerPrivacyLabel}
           </button>
+          <span className="app-footer__sep" aria-hidden="true">
+            ·
+          </span>
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="app-footer__link"
+            aria-label={t.footerGithubAria}
+          >
+            {t.footerGithubLabel}
+          </a>
+          <span className="app-footer__sep" aria-hidden="true">
+            ·
+          </span>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="app-footer__link"
+            aria-label={t.footerContactAria}
+          >
+            {CONTACT_EMAIL}
+          </a>
         </div>
 
         <div className="app-footer__meta">

@@ -1,6 +1,0 @@
-<Solution>
-  <Folder Name="/library-seats/">
-    <Project Path="library-seats/library-seats.Api/library-seats.Api.csproj" />
-    <Project Path="library-seats/library-seats.Tests/library-seats.Tests.csproj" />
-  </Folder>
-</Solution>

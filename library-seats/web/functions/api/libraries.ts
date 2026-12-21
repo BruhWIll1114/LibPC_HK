@@ -11,6 +11,7 @@ export async function onRequest(
       status: 405,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
         Allow: 'GET, HEAD',
       },
     });
@@ -19,7 +20,16 @@ export async function onRequest(
   const url = new URL(request.url);
   const district = url.searchParams.get('district');
   if (district !== null && district.length > 64) {
-    return new Response('District filter is too long.', { status: 400 });
+    return new Response(
+      JSON.stringify({ error: 'District filter is too long.' }),
+      {
+        status: 400,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'no-store',
+        },
+      },
+    );
   }
 
   try {
@@ -40,11 +50,10 @@ export async function onRequest(
       },
     });
   } catch (err) {
-    const detail = err instanceof Error ? err.message : 'Upstream error';
+    console.error('[api/libraries] Failed to load library availability:', err);
     return new Response(
       JSON.stringify({
         error: 'Failed to load library availability from HKPL.',
-        detail,
       }),
       {
         status: 502,

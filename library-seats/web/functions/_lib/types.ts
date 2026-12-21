@@ -10,7 +10,6 @@ export interface KvNamespace {
 
 export interface PagesEnv {
   SEATS_KV?: KvNamespace;
-  API_ORIGIN?: string;
 }
 
 export interface PagesFunctionContext {
