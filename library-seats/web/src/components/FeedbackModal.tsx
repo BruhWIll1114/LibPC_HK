@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import arrowForwardIos from '../assets/arrow-forward-ios.svg';
 import {
+  fetchFeedbackConfig,
   submitFeedback,
   type FeedbackCategory,
 } from '../api/feedback';
@@ -19,6 +20,7 @@ interface TurnstileApi {
     },
   ) => string;
   remove?: (widgetId: string) => void;
+  reset?: (widgetId: string) => void;
 }
 
 declare global {
@@ -27,7 +29,7 @@ declare global {
   }
 }
 
-const TURNSTILE_SITE_KEY = (
+const BUILD_TURNSTILE_SITE_KEY = (
   import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
 ).trim();
 const TURNSTILE_SCRIPT_SRC =
@@ -45,6 +47,7 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
   const textareaRefs = useRef<Array<HTMLTextAreaElement | null>>([]);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  const turnstileWidgetIdRef = useRef<string | null>(null);
   const { isClosing, requestClose } = useModalTransition(onClose);
   const t = MESSAGES[locale];
 
@@ -53,6 +56,9 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<string[]>(['']);
   const [website, setWebsite] = useState('');
+  const [turnstileSiteKey, setTurnstileSiteKey] = useState(
+    BUILD_TURNSTILE_SITE_KEY,
+  );
   const [turnstileToken, setTurnstileToken] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -100,9 +106,23 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
     };
   }, [dropdownOpen]);
 
-  // Load Cloudflare Turnstile only when VITE_TURNSTILE_SITE_KEY is configured and on final step
+  // Fallback: fetch public Turnstile site key from Worker runtime env if not baked at build time
   useEffect(() => {
-    if (!TURNSTILE_SITE_KEY || submitted || !isLastStep) return;
+    if (BUILD_TURNSTILE_SITE_KEY) return;
+    const controller = new AbortController();
+    fetchFeedbackConfig(controller.signal)
+      .then(({ turnstileSiteKey: runtimeKey }) => {
+        if (runtimeKey) setTurnstileSiteKey(runtimeKey);
+      })
+      .catch(() => {
+        // Ignore config fetch errors
+      });
+    return () => controller.abort();
+  }, []);
+
+  // Load Cloudflare Turnstile only when a site key is configured and on final step
+  useEffect(() => {
+    if (!turnstileSiteKey || submitted || !isLastStep) return;
 
     let cancelled = false;
     let widgetId: string | null = null;
@@ -112,12 +132,13 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
         return;
       }
       widgetId = window.turnstile.render(turnstileContainerRef.current, {
-        sitekey: TURNSTILE_SITE_KEY,
+        sitekey: turnstileSiteKey,
         theme: 'light',
         callback: (token) => setTurnstileToken(token),
         'expired-callback': () => setTurnstileToken(''),
         'error-callback': () => setTurnstileToken(''),
       });
+      turnstileWidgetIdRef.current = widgetId;
     }
 
     if (window.turnstile) {
@@ -138,11 +159,13 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
 
     return () => {
       cancelled = true;
+      setTurnstileToken('');
+      turnstileWidgetIdRef.current = null;
       if (widgetId && window.turnstile?.remove) {
         window.turnstile.remove(widgetId);
       }
     };
-  }, [submitted, isLastStep]);
+  }, [turnstileSiteKey, submitted, isLastStep]);
 
   function handleCategoryChange(nextCategory: FeedbackCategory) {
     setCategory(nextCategory);
@@ -170,7 +193,7 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
     !submitting &&
     !submitted &&
     currentTrimmedLen > 0 &&
-    (!isLastStep || !TURNSTILE_SITE_KEY || turnstileToken.length > 0);
+    (!isLastStep || !turnstileSiteKey || turnstileToken.length > 0);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -191,7 +214,7 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
       return;
     }
 
-    if (TURNSTILE_SITE_KEY && turnstileToken.length === 0) {
+    if (turnstileSiteKey && turnstileToken.length === 0) {
       setErrorMsg(t.feedbackVerificationFailed);
       return;
     }
@@ -212,7 +235,7 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
         category,
         message: formattedMessage,
         website,
-        turnstileToken: TURNSTILE_SITE_KEY ? turnstileToken : undefined,
+        turnstileToken: turnstileSiteKey ? turnstileToken : undefined,
         locale,
       });
 
@@ -229,6 +252,10 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
         setErrorMsg(t.feedbackTooLong);
       } else if (result.code === 'verification_failed') {
         setErrorMsg(t.feedbackVerificationFailed);
+        setTurnstileToken('');
+        if (turnstileWidgetIdRef.current && window.turnstile?.reset) {
+          window.turnstile.reset(turnstileWidgetIdRef.current);
+        }
       } else {
         setErrorMsg(t.feedbackError);
       }
@@ -413,7 +440,7 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
                 />
               </div>
 
-              {TURNSTILE_SITE_KEY && isLastStep && (
+              {turnstileSiteKey && isLastStep && (
                 <div
                   ref={turnstileContainerRef}
                   className="feedback-form__turnstile"

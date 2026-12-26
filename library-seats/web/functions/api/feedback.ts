@@ -217,9 +217,20 @@ export async function onRequest(
 ): Promise<Response> {
   const { request, env } = context;
 
+  if (request.method === 'GET') {
+    const turnstileSiteKey =
+      (env.TURNSTILE_SITE_KEY ?? env.VITE_TURNSTILE_SITE_KEY ?? '').trim();
+    return jsonResponse(
+      {
+        turnstileSiteKey: env.TURNSTILE_SECRET_KEY ? turnstileSiteKey : '',
+      },
+      200,
+    );
+  }
+
   if (request.method !== 'POST') {
     return jsonResponse({ error: 'Method not allowed.' }, 405, {
-      Allow: 'POST',
+      Allow: 'GET, POST',
     });
   }
 

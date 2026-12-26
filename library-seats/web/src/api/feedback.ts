@@ -24,6 +24,28 @@ export interface FeedbackSubmitResult {
   code?: FeedbackErrorCode;
 }
 
+export async function fetchFeedbackConfig(
+  signal?: AbortSignal,
+): Promise<{ turnstileSiteKey: string }> {
+  try {
+    const response = await fetch('/api/feedback', {
+      method: 'GET',
+      signal,
+      cache: 'no-store',
+    });
+    if (!response.ok) return { turnstileSiteKey: '' };
+    const data = (await response.json()) as { turnstileSiteKey?: unknown };
+    return {
+      turnstileSiteKey:
+        typeof data.turnstileSiteKey === 'string'
+          ? data.turnstileSiteKey.trim()
+          : '',
+    };
+  } catch {
+    return { turnstileSiteKey: '' };
+  }
+}
+
 export async function submitFeedback(
   payload: FeedbackSubmission,
 ): Promise<FeedbackSubmitResult> {

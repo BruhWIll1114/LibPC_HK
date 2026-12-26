@@ -16,6 +16,8 @@ export interface PagesEnv {
   FEEDBACK_DISCORD_WEBHOOK_URL?: string;
   FEEDBACK_TELEGRAM_BOT_TOKEN?: string;
   FEEDBACK_TELEGRAM_CHAT_ID?: string;
+  TURNSTILE_SITE_KEY?: string;
+  VITE_TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
 }
 
