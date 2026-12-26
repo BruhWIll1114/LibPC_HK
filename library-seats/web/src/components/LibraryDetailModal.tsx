@@ -103,8 +103,9 @@ export function LibraryDetailModal({
   const [isNextExpanded, setIsNextExpanded] = useState(false);
   const { isClosing, requestClose } = useModalTransition(onClose);
   const t = MESSAGES[locale];
-  const stale = isStale(library.sourceUpdatedAt, nowMs);
-  const updatedText = formatUpdatedAgo(library.sourceUpdatedAt, nowMs, locale);
+  const updatedAt = library.capturedAt ?? library.sourceUpdatedAt;
+  const stale = isStale(updatedAt, nowMs);
+  const updatedText = formatUpdatedAgo(updatedAt, nowMs, locale);
 
   const displayName = formatLibraryName(
     library.libraryDisplayName,

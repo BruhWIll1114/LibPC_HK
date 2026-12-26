@@ -6,11 +6,8 @@ import {
   DEFAULT_ADULT_PC_TYPES,
   PC_TYPES,
   isSamePcTypeSet,
-  type PcTypeGroup,
   type PcTypeId,
 } from '../utils/pcTypes';
-
-const PC_TYPE_GROUPS: readonly PcTypeGroup[] = ['computer', 'av'];
 
 interface PcTypeFilterProps {
   selectedTypes: ReadonlySet<PcTypeId>;
@@ -28,7 +25,6 @@ export function PcTypeFilter({
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
-  const groupHeadingBaseId = useId();
   const t = MESSAGES[locale];
 
   useEffect(() => {
@@ -117,48 +113,32 @@ export function PcTypeFilter({
             </button>
           </div>
 
-          {PC_TYPE_GROUPS.map((group) => {
-            const headingId = `${groupHeadingBaseId}-${group}`;
-            const items = PC_TYPES.filter((item) => item.group === group);
-            return (
-              <div
-                key={group}
-                className="multiselect__group"
-                role="group"
-                aria-labelledby={headingId}
-              >
-                <div id={headingId} className="multiselect__group-heading">
-                  {t.pcTypeGroups[group]}
-                </div>
-                <ul className="multiselect__list">
-                  {items.map((pcType) => {
-                    const checked = selectedTypes.has(pcType.id);
-                    const info = t.pcTypes[pcType.id];
-                    return (
-                      <li key={pcType.id}>
-                        <label className="multiselect__option">
-                          <input
-                            type="checkbox"
-                            className="multiselect__checkbox"
-                            checked={checked}
-                            onChange={() => onToggleType(pcType.id)}
-                          />
-                          <span className="multiselect__option-text">
-                            <span className="multiselect__option-label">
-                              {info.label}
-                            </span>
-                            <span className="multiselect__option-desc">
-                              {info.description}
-                            </span>
-                          </span>
-                        </label>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            );
-          })}
+          <ul className="multiselect__list">
+            {PC_TYPES.map((pcType) => {
+              const checked = selectedTypes.has(pcType.id);
+              const info = t.pcTypes[pcType.id];
+              return (
+                <li key={pcType.id}>
+                  <label className="multiselect__option">
+                    <input
+                      type="checkbox"
+                      className="multiselect__checkbox"
+                      checked={checked}
+                      onChange={() => onToggleType(pcType.id)}
+                    />
+                    <span className="multiselect__option-text">
+                      <span className="multiselect__option-label">
+                        {info.label}
+                      </span>
+                      <span className="multiselect__option-desc">
+                        {info.description}
+                      </span>
+                    </span>
+                  </label>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       )}
     </div>

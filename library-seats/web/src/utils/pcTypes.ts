@@ -3,20 +3,17 @@ import { parseHkTime } from './time';
 
 export type PcTypeId = 'general' | 'cic' | 'youth' | 'children' | 'av';
 
-export type PcTypeGroup = 'computer' | 'av';
-
 export interface PcTypeDefinition {
   id: PcTypeId;
-  group: PcTypeGroup;
   isAdultBorrowable: boolean;
 }
 
 export const PC_TYPES: readonly PcTypeDefinition[] = [
-  { id: 'general', group: 'computer', isAdultBorrowable: true },
-  { id: 'cic', group: 'computer', isAdultBorrowable: true },
-  { id: 'youth', group: 'computer', isAdultBorrowable: false },
-  { id: 'children', group: 'computer', isAdultBorrowable: false },
-  { id: 'av', group: 'av', isAdultBorrowable: false },
+  { id: 'general', isAdultBorrowable: true },
+  { id: 'cic', isAdultBorrowable: true },
+  { id: 'youth', isAdultBorrowable: false },
+  { id: 'children', isAdultBorrowable: false },
+  { id: 'av', isAdultBorrowable: false },
 ];
 
 export const DEFAULT_ADULT_PC_TYPES: readonly PcTypeId[] = PC_TYPES.filter(

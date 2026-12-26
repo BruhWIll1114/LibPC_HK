@@ -42,3 +42,13 @@ export interface LibrarySummary {
   closingAt?: string | null;
   openingHours?: OpeningHourEntry[];
 }
+
+export interface SystemNotice {
+  id: string;
+  title: string;
+  titleZh: string;
+  url: string;
+  urlZh: string;
+  startDate: string;
+  endDate: string;
+}

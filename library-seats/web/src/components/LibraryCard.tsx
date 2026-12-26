@@ -32,7 +32,8 @@ export function LibraryCard({
   onSelect,
 }: LibraryCardProps) {
   const t = MESSAGES[locale];
-  const stale = isStale(library.sourceUpdatedAt, nowMs);
+  const updatedAt = library.capturedAt ?? library.sourceUpdatedAt;
+  const stale = isStale(updatedAt, nowMs);
   const displayName = formatLibraryName(
     library.libraryDisplayName,
     locale,
@@ -47,7 +48,7 @@ export function LibraryCard({
   const closingDuration = library.isOpen
     ? formatDurationUntilClosing(library.closingAt, nowMs, locale)
     : null;
-  const updatedText = formatUpdatedAgo(library.sourceUpdatedAt, nowMs, locale);
+  const updatedText = formatUpdatedAgo(updatedAt, nowMs, locale);
   const isLatinTitle = !hasCjk(displayName);
   const enTitle = isLatinTitle ? splitEnglishLibraryName(displayName) : null;
 

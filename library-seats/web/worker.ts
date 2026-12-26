@@ -1,5 +1,7 @@
+import { onRequest as onFeedbackRequest } from './functions/api/feedback';
 import { onRequest as onHealthRequest } from './functions/api/health';
 import { onRequest as onLibrariesRequest } from './functions/api/libraries';
+import { onRequest as onNoticesRequest } from './functions/api/notices';
 import type { PagesEnv } from './functions/_lib/types';
 
 interface AssetsBinding {
@@ -52,6 +54,14 @@ export default {
 
     if (url.pathname === '/api/libraries') {
       return withApiSecurityHeaders(await onLibrariesRequest(context));
+    }
+
+    if (url.pathname === '/api/notices') {
+      return withApiSecurityHeaders(await onNoticesRequest(context));
+    }
+
+    if (url.pathname === '/api/feedback') {
+      return withApiSecurityHeaders(await onFeedbackRequest(context));
     }
 
     if (url.pathname === '/api/health') {

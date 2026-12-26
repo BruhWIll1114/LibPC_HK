@@ -1,0 +1,36 @@
+[
+  {
+    "version": "v1.1",
+    "date": "26/12/2026",
+    "notes": {
+      "en": [
+        "Finetune page format",
+        "Finetune update time format",
+        "Added self-scroll announcement bar",
+        "Added feedback form",
+        "Added version log",
+        "Quality-of-Life Improvements"
+      ],
+      "zh-HK": [
+        "調整頁面排版",
+        "調整更新時間格式",
+        "新增通告列",
+        "新增意見回饋功能",
+        "新增版本更新紀錄",
+        "優化整體使用體驗"
+      ]
+    }
+  },
+  {
+    "version": "v1.0",
+    "date": "20/12/2026",
+    "notes": {
+      "en": [
+        "Release of HKLibPC"
+      ],
+      "zh-HK": [
+        "圖電通推出"
+      ]
+    }
+  }
+]

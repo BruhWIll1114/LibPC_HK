@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fetchLibraries } from './api/libraries';
+import { fetchNotices } from './api/notices';
 import libpcLogo from './assets/libpc-logo.png';
+import { ChangelogModal } from './components/ChangelogModal';
 import { DistrictFilter } from './components/DistrictFilter';
+import { FeedbackModal } from './components/FeedbackModal';
 import { LibraryCard } from './components/LibraryCard';
 import { LibraryDetailModal } from './components/LibraryDetailModal';
+import { NoticeTicker } from './components/NoticeTicker';
 import { PcTypeFilter } from './components/PcTypeFilter';
 import { PrivacyModal } from './components/PrivacyModal';
 import { SourcesModal } from './components/SourcesModal';
@@ -15,7 +19,7 @@ import {
   saveLocale,
   type Locale,
 } from './i18n/translations';
-import type { LibrarySummary } from './types/library';
+import type { LibrarySummary, SystemNotice } from './types/library';
 import { getDistanceKm, type Coordinates } from './utils/geo';
 import {
   ALL_PC_TYPES,
@@ -26,7 +30,7 @@ import {
   type PcTypeId,
 } from './utils/pcTypes';
 import { matchesLibrarySearch } from './utils/search';
-import { isStale, parseHkTime } from './utils/time';
+import { parseHkTime } from './utils/time';
 import './App.css';
 
 interface DistrictOption {
@@ -72,6 +76,7 @@ function isExcludedLibrary(lib: LibrarySummary): boolean {
 function App() {
   const [locale, setLocale] = useState<Locale>(getInitialLocale);
   const [libraries, setLibraries] = useState<LibrarySummary[]>([]);
+  const [notices, setNotices] = useState<SystemNotice[]>([]);
   const [districts, setDistricts] = useState<DistrictOption[]>([]);
   const [selectedDistrict, setSelectedDistrict] = useState('');
   const [selectedPcTypes, setSelectedPcTypes] = useState<Set<PcTypeId>>(
@@ -83,6 +88,8 @@ function App() {
   );
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [showSourcesModal, setShowSourcesModal] = useState(false);
+  const [showChangelogModal, setShowChangelogModal] = useState(false);
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [manualReloadTick, setManualReloadTick] = useState(0);
@@ -93,6 +100,7 @@ function App() {
   const hasLoadedDataRef = useRef(false);
   const librariesRef = useRef<LibrarySummary[]>([]);
   const lastFetchSuccessAtRef = useRef(0);
+  const lastNoticesFetchAtRef = useRef(0);
   const lastManualTickRef = useRef(manualReloadTick);
 
   const t = MESSAGES[locale];
@@ -102,6 +110,28 @@ function App() {
     document.title = MESSAGES[locale].pageTitle;
     saveLocale(locale);
   }, [locale]);
+
+  useEffect(() => {
+    const now = Date.now();
+    if (
+      lastNoticesFetchAtRef.current > 0 &&
+      now - lastNoticesFetchAtRef.current < 15 * 60_000
+    ) {
+      return;
+    }
+
+    const controller = new AbortController();
+    fetchNotices(controller.signal)
+      .then((data) => {
+        lastNoticesFetchAtRef.current = Date.now();
+        setNotices(data);
+      })
+      .catch(() => {
+        // Non-fatal: keep existing notices or fallback to standard header divider
+      });
+
+    return () => controller.abort();
+  }, [backgroundReloadTick, manualReloadTick]);
 
   // Tick once per minute so relative update times, closing countdowns, and period rollovers stay current
   useEffect(() => {
@@ -386,10 +416,6 @@ function App() {
     !isSamePcTypeSet(selectedPcTypes, DEFAULT_ADULT_PC_TYPES) ||
     selectedDistrict !== '';
 
-  const hasStaleData =
-    libraries.length > 0 &&
-    libraries.some((lib) => isStale(lib.sourceUpdatedAt, nowMs));
-
   function handleTogglePcType(id: PcTypeId) {
     setSelectedPcTypes((prev) => {
       const next = new Set(prev);
@@ -410,7 +436,9 @@ function App() {
 
   return (
     <div className={`app ${locale === 'en' ? 'app--en' : 'app--zh'}`}>
-      <header className="app-header">
+      <header
+        className={`app-header ${notices.length > 0 ? 'app-header--has-notices' : ''}`}
+      >
         <div className="app-header__inner">
           <div className="app-header__top">
             <h1 className="app-tagline">{t.appSubtitle}</h1>
@@ -499,6 +527,8 @@ function App() {
               </button>
             </div>
           </div>
+
+          <NoticeTicker notices={notices} locale={locale} />
         </div>
       </header>
 
@@ -565,27 +595,18 @@ function App() {
           )}
 
         {!loading && error === null && filteredEntries.length > 0 && (
-          <>
-            {hasStaleData && (
-              <div className="stale-banner" role="status">
-                <strong>{t.staleBannerTitle}</strong>
-                {t.staleBannerBody}
-              </div>
-            )}
-
-            <section className="card-grid" aria-label={t.librariesAria}>
-              {filteredEntries.map((entry) => (
-                <LibraryCard
-                  key={entry.library.libraryCode}
-                  library={entry.library}
-                  nowMs={nowMs}
-                  locale={locale}
-                  isSelected={selectedLibraryCode === entry.library.libraryCode}
-                  onSelect={(item) => setSelectedLibraryCode(item.libraryCode)}
-                />
-              ))}
-            </section>
-          </>
+          <section className="card-grid" aria-label={t.librariesAria}>
+            {filteredEntries.map((entry) => (
+              <LibraryCard
+                key={entry.library.libraryCode}
+                library={entry.library}
+                nowMs={nowMs}
+                locale={locale}
+                isSelected={selectedLibraryCode === entry.library.libraryCode}
+                onSelect={(item) => setSelectedLibraryCode(item.libraryCode)}
+              />
+            ))}
+          </section>
         )}
       </main>
 
@@ -617,6 +638,26 @@ function App() {
             ·
           </span>
           <div className="app-footer__group">
+            <button
+              type="button"
+              className="app-footer__policy-btn"
+              onClick={() => setShowFeedbackModal(true)}
+            >
+              {t.footerFeedbackLabel}
+            </button>
+            <span className="app-footer__sep" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="app-footer__link"
+              aria-label={t.footerContactAria}
+            >
+              {t.footerContactLabel}
+            </a>
+            <span className="app-footer__sep" aria-hidden="true">
+              ·
+            </span>
             <a
               href={GITHUB_REPO_URL}
               target="_blank"
@@ -626,21 +667,18 @@ function App() {
             >
               {t.footerGithubLabel}
             </a>
-            <span className="app-footer__sep" aria-hidden="true">
-              ·
-            </span>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="app-footer__link"
-              aria-label={t.footerContactAria}
-            >
-              {CONTACT_EMAIL}
-            </a>
           </div>
         </div>
 
         <div className="app-footer__meta">
-          <span className="app-footer__version">v{__APP_VERSION__}</span>
+          <button
+            type="button"
+            className="app-footer__version"
+            aria-label={t.footerVersionAria}
+            onClick={() => setShowChangelogModal(true)}
+          >
+            v{__APP_VERSION__.replace(/\.0$/, '')}
+          </button>
         </div>
       </footer>
 
@@ -668,6 +706,20 @@ function App() {
         <PrivacyModal
           locale={locale}
           onClose={() => setShowPrivacyModal(false)}
+        />
+      )}
+
+      {showChangelogModal && (
+        <ChangelogModal
+          locale={locale}
+          onClose={() => setShowChangelogModal(false)}
+        />
+      )}
+
+      {showFeedbackModal && (
+        <FeedbackModal
+          locale={locale}
+          onClose={() => setShowFeedbackModal(false)}
         />
       )}
     </div>

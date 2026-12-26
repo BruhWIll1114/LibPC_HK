@@ -10,6 +10,13 @@ export interface KvNamespace {
 
 export interface PagesEnv {
   SEATS_KV?: KvNamespace;
+  RESEND_API_KEY?: string;
+  FEEDBACK_EMAIL_TO?: string;
+  FEEDBACK_EMAIL_FROM?: string;
+  FEEDBACK_DISCORD_WEBHOOK_URL?: string;
+  FEEDBACK_TELEGRAM_BOT_TOKEN?: string;
+  FEEDBACK_TELEGRAM_CHAT_ID?: string;
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 export interface PagesFunctionContext {
@@ -59,4 +66,14 @@ export interface LibrarySummary {
   longitude: number | null;
   closingAt: string | null;
   openingHours: OpeningHourEntry[];
+}
+
+export interface SystemNotice {
+  id: string;
+  title: string;
+  titleZh: string;
+  url: string;
+  urlZh: string;
+  startDate: string;
+  endDate: string;
 }

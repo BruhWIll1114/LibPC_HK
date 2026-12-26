@@ -1,4 +1,5 @@
-import type { PcTypeGroup, PcTypeId } from '../utils/pcTypes';
+import type { FeedbackCategory } from '../api/feedback';
+import type { PcTypeId } from '../utils/pcTypes';
 
 export type Locale = 'zh-HK' | 'en';
 
@@ -57,7 +58,6 @@ export interface Messages {
   pcTypeSelectedCount: (selected: number, total: number) => string;
   pcTypePresetDefault: string;
   pcTypeSelectAll: string;
-  pcTypeGroups: Record<PcTypeGroup, string>;
   pcTypes: Record<PcTypeId, PcTypeLabel>;
   switchLangLabel: string;
   switchLangAria: string;
@@ -70,8 +70,8 @@ export interface Messages {
   emptyFiltered: string;
   emptyNoPcType: string;
   resetFilters: string;
-  staleBannerTitle: string;
-  staleBannerBody: string;
+  noticeBadge: string;
+  noticeRegionAria: string;
   librariesAria: string;
   openStatus: string;
   closedStatus: string;
@@ -115,7 +115,27 @@ export interface Messages {
   privacySections: readonly PrivacySection[];
   footerGithubLabel: string;
   footerGithubAria: string;
+  footerContactLabel: string;
   footerContactAria: string;
+  footerFeedbackLabel: string;
+  feedbackTitle: string;
+  feedbackCategoryLabel: string;
+  feedbackCategories: Record<FeedbackCategory, string>;
+  feedbackQuestions: Record<FeedbackCategory, readonly string[]>;
+  feedbackMessagePlaceholder: string;
+  feedbackContinue: string;
+  feedbackBack: string;
+  feedbackSubmit: string;
+  feedbackSubmitting: string;
+  feedbackSuccessTitle: string;
+  feedbackSuccessBody: string;
+  feedbackTooShort: string;
+  feedbackTooLong: string;
+  feedbackVerificationFailed: string;
+  feedbackRateLimited: string;
+  feedbackError: string;
+  footerVersionAria: string;
+  changelogTitle: string;
 }
 
 export const MESSAGES: Record<Locale, Messages> = {
@@ -134,10 +154,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     pcTypeSelectedCount: (selected, total) => `已選 ${selected} / ${total} 項`,
     pcTypePresetDefault: '一般常用',
     pcTypeSelectAll: '全部種類',
-    pcTypeGroups: {
-      computer: '電腦',
-      av: '視聽站',
-    },
     pcTypes: {
       general: {
         label: '一般電腦',
@@ -176,8 +192,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     emptyFiltered: '沒有符合搜尋或篩選條件的圖書館。',
     emptyNoPcType: '請在「電腦種類」選擇最少一項。',
     resetFilters: '重設',
-    staleBannerTitle: '資料可能較舊：',
-    staleBannerBody: '部分圖書館超過 20 分鐘未更新，現顯示最後已知數量。',
+    noticeBadge: '館方通告',
+    noticeRegionAria: '香港公共圖書館館方通告',
     librariesAria: '圖書館列表',
     openStatus: '開放中',
     closedStatus: '閉館中',
@@ -251,10 +267,45 @@ export const MESSAGES: Record<Locale, Messages> = {
         heading: '第三方連結',
         body: '點擊圖書館地址（Google 地圖）或「預約電腦設施」（香港公共圖書館）將開啟第三方外部網站，其內容及私隱政策均由相關機構負責。',
       },
+      {
+        heading: '意見回饋',
+        body: '只有當您主動提交「意見回饋」表格時，您輸入的內容及選填聯絡方式才會傳送至管理員作跟進及改善網站，不會作任何其他用途。',
+      },
     ],
     footerGithubLabel: 'GitHub',
     footerGithubAria: '在 GitHub 查看原始碼',
+    footerContactLabel: '電郵',
     footerContactAria: '聯絡電郵：contact@hklibpc.com',
+    footerFeedbackLabel: '意見回饋',
+    feedbackTitle: '意見回饋',
+    feedbackCategoryLabel: '回饋類型',
+    feedbackCategories: {
+      bug: '問題回報',
+      suggestion: '功能建議',
+      other: '其他',
+    },
+    feedbackQuestions: {
+      bug: ['是如何觸發這問題的？'],
+      suggestion: [
+        '加入哪些功能會令你覺得更加方便？',
+        '這些功能會在什麼時候派上用場？',
+      ],
+      other: [''],
+    },
+    feedbackMessagePlaceholder: '請說',
+    feedbackContinue: '繼續',
+    feedbackBack: '返回',
+    feedbackSubmit: '送出',
+    feedbackSubmitting: '傳送中…',
+    feedbackSuccessTitle: '回饋已發送',
+    feedbackSuccessBody: '感謝協助改善圖電通',
+    feedbackTooShort: '請輸入至少 5 個字',
+    feedbackTooLong: '內容過長，請精簡至 1000 字內',
+    feedbackVerificationFailed: '驗證失敗，請重試',
+    feedbackRateLimited: '提交過於頻繁，請稍後再試',
+    feedbackError: '傳送失敗，請稍後再試',
+    footerVersionAria: '查看版本更新紀錄',
+    changelogTitle: '版本更新紀錄',
   },
   en: {
     pageTitle: 'HKLibPC - HKPL Computer Facilities Enquiry System',
@@ -271,10 +322,6 @@ export const MESSAGES: Record<Locale, Messages> = {
     pcTypeSelectedCount: (selected, total) => `${selected} / ${total} selected`,
     pcTypePresetDefault: 'Default',
     pcTypeSelectAll: 'Select All',
-    pcTypeGroups: {
-      computer: 'Computers',
-      av: 'Audio-visual',
-    },
     pcTypes: {
       general: {
         label: 'General Computers',
@@ -313,9 +360,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     emptyFiltered: 'No libraries match your search or filter.',
     emptyNoPcType: 'Please select at least one PC type.',
     resetFilters: 'RESET',
-    staleBannerTitle: 'Stale data: ',
-    staleBannerBody:
-      'One or more libraries have not updated in over 20 minutes. Showing the last known counts.',
+    noticeBadge: 'NOTICE',
+    noticeRegionAria: 'HKPL System and Holiday Notices',
     librariesAria: 'Libraries',
     openStatus: 'Open',
     closedStatus: 'Closed',
@@ -396,10 +442,45 @@ export const MESSAGES: Record<Locale, Messages> = {
         heading: 'External Links',
         body: 'Links to Google Maps and the HKPL computer booking portal open external third-party websites governed by their own terms and privacy policies.',
       },
+      {
+        heading: 'Feedback Submissions',
+        body: 'Feedback text and any optional contact details are only transmitted when you explicitly submit the Feedback form, and are used solely to investigate issues and improve the site.',
+      },
     ],
     footerGithubLabel: 'GitHub',
     footerGithubAria: 'View source code on GitHub',
+    footerContactLabel: 'Email',
     footerContactAria: 'Contact email: contact@hklibpc.com',
+    footerFeedbackLabel: 'Feedback',
+    feedbackTitle: 'Feedback',
+    feedbackCategoryLabel: 'Category',
+    feedbackCategories: {
+      bug: 'Bug Report',
+      suggestion: 'Suggestion',
+      other: 'Other',
+    },
+    feedbackQuestions: {
+      bug: ['How was this issue triggered?'],
+      suggestion: [
+        'What features would make this more convenient for you?',
+        'When would you use these features?',
+      ],
+      other: [''],
+    },
+    feedbackMessagePlaceholder: 'Write here',
+    feedbackContinue: 'Continue',
+    feedbackBack: 'Back',
+    feedbackSubmit: 'Send',
+    feedbackSubmitting: 'Sending…',
+    feedbackSuccessTitle: 'Feedback Sent',
+    feedbackSuccessBody: 'Thank you for improving HKLibPC',
+    feedbackTooShort: 'Please enter at least 5 characters',
+    feedbackTooLong: 'Message is too long (max 1000 characters)',
+    feedbackVerificationFailed: 'Verification failed, please try again',
+    feedbackRateLimited: 'Too many submissions, please try again later',
+    feedbackError: 'Failed to send, please try again later',
+    footerVersionAria: 'View version changelog',
+    changelogTitle: 'Version Changelog',
   },
 };
 

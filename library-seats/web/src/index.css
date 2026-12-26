@@ -13,7 +13,7 @@
   --on-accent: #f7f6f2;
   --on-closed-stamp: #d6d3ca;
 
-  --sans: 'Chiron Hei HK', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+  --sans: 'Chiron Hei HK', 'Chiron Hei HK Fallback', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
 
   font-family: var(--sans);
   font-size: 18px;
@@ -118,7 +118,8 @@ p {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
   color: inherit;
 }

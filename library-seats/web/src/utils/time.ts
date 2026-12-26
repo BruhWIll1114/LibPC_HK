@@ -1,6 +1,34 @@
 import type { Locale } from '../i18n/translations';
 
 const STALE_THRESHOLD_MINUTES = 20;
+const HK_OFFSET_MS = 8 * 60 * 60 * 1000;
+const MINUTES_PER_DAY = 24 * 60;
+
+function getHkDateParts(utcMs: number): {
+  year: number;
+  month: number;
+  day: number;
+} {
+  const hk = new Date(utcMs + HK_OFFSET_MS);
+  return {
+    year: hk.getUTCFullYear(),
+    month: hk.getUTCMonth() + 1,
+    day: hk.getUTCDate(),
+  };
+}
+
+function formatUpdatedDate(updatedMs: number, locale: Locale): string {
+  const updated = getHkDateParts(updatedMs);
+  const mm = String(updated.month).padStart(2, '0');
+  const dd = String(updated.day).padStart(2, '0');
+  const dateText = `${updated.year}/${mm}/${dd}`;
+
+  if (locale === 'zh-HK') {
+    return `${dateText} 更新`;
+  }
+
+  return `updated ${dateText}`;
+}
 
 export function parseHkTime(value: string | null | undefined): Date | null {
   if (!value) {
@@ -39,20 +67,41 @@ export function formatUpdatedAgo(
   nowMs: number = Date.now(),
   locale: Locale = 'zh-HK',
 ): string {
-  const minutesAgo = getMinutesAgo(sourceUpdatedAt, nowMs);
-  if (minutesAgo === null) {
+  const updated = parseHkTime(sourceUpdatedAt);
+  if (!updated) {
     return locale === 'zh-HK' ? '暫無更新時間' : 'Update time unavailable';
   }
 
+  const minutesAgo = Math.max(0, Math.floor((nowMs - updated.getTime()) / 60_000));
+
   if (minutesAgo === 0) {
-    return locale === 'zh-HK' ? '剛剛更新' : 'Updated just now';
+    return locale === 'zh-HK' ? '剛剛更新' : 'updated just now';
   }
+
+  if (minutesAgo >= MINUTES_PER_DAY) {
+    return formatUpdatedDate(updated.getTime(), locale);
+  }
+
+  const hours = Math.floor(minutesAgo / 60);
+  const minutes = minutesAgo % 60;
 
   if (locale === 'zh-HK') {
-    return `${minutesAgo} 分鐘前更新`;
+    if (hours > 0 && minutes > 0) {
+      return `${hours}小時${minutes}分鐘前更新`;
+    }
+    if (hours > 0) {
+      return `${hours}小時前更新`;
+    }
+    return `${minutes}分鐘前更新`;
   }
 
-  return `Updated ${minutesAgo} min ago`;
+  if (hours > 0 && minutes > 0) {
+    return `updated ${hours}h ${minutes}min ago`;
+  }
+  if (hours > 0) {
+    return `updated ${hours}h ago`;
+  }
+  return `updated ${minutes}min ago`;
 }
 
 export function formatDurationUntilClosing(

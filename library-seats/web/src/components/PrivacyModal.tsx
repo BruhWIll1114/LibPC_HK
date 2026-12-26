@@ -69,8 +69,6 @@ export function PrivacyModal({ locale, onClose }: PrivacyModalProps) {
               </section>
             ))}
           </div>
-
-          <footer className="modal__footer">v{__APP_VERSION__}</footer>
         </div>
       </div>
     </div>
