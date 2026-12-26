@@ -14,6 +14,7 @@ interface TurnstileApi {
     options: {
       sitekey: string;
       theme?: 'light' | 'dark' | 'auto';
+      size?: 'normal' | 'compact' | 'flexible';
       callback?: (token: string) => void;
       'expired-callback'?: () => void;
       'error-callback'?: () => void;
@@ -134,6 +135,7 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
       widgetId = window.turnstile.render(turnstileContainerRef.current, {
         sitekey: turnstileSiteKey,
         theme: 'light',
+        size: 'normal',
         callback: (token) => setTurnstileToken(token),
         'expired-callback': () => setTurnstileToken(''),
         'error-callback': () => setTurnstileToken(''),
