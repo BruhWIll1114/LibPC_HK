@@ -2363,6 +2363,13 @@
   pointer-events: none;
 }
 
+.feedback-form__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .feedback-category {
   align-self: flex-start;
   width: fit-content;
@@ -2546,19 +2553,23 @@
 }
 
 .feedback-form__turnstile {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
   min-height: 65px;
+  line-height: 0;
 }
 
 .feedback-form__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 10px 12px;
   margin-top: clamp(2px, 0.6cqi, 4px);
 }
 
 .feedback-modal__back {
-  margin-right: auto;
   display: inline-flex;
   align-items: center;
   gap: 4px;

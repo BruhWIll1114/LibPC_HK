@@ -294,67 +294,94 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
               aria-hidden={submitted ? 'true' : undefined}
               noValidate
             >
-              <div
-                className="feedback-category dropdown-filter"
-                ref={dropdownRef}
-              >
-                <button
-                  type="button"
-                  className={`filter-trigger feedback-category__trigger ${
-                    dropdownOpen ? 'filter-trigger--open' : ''
-                  }`}
-                  aria-haspopup="listbox"
-                  aria-expanded={dropdownOpen}
-                  aria-controls={listId}
-                  aria-label={`${t.feedbackCategoryLabel}: ${t.feedbackCategories[category]}`}
-                  disabled={submitting || submitted}
-                  onClick={() => setDropdownOpen((prev) => !prev)}
+              <div className="feedback-form__top-row">
+                <div
+                  className="feedback-category dropdown-filter"
+                  ref={dropdownRef}
                 >
-                  <span className="filter-trigger__text">
-                    {t.feedbackCategories[category]}
-                  </span>
-                  <span
-                    className={`filter-chevron feedback-category__chevron ${
-                      dropdownOpen ? 'filter-chevron--up' : ''
+                  <button
+                    type="button"
+                    className={`filter-trigger feedback-category__trigger ${
+                      dropdownOpen ? 'filter-trigger--open' : ''
                     }`}
-                    aria-hidden="true"
+                    aria-haspopup="listbox"
+                    aria-expanded={dropdownOpen}
+                    aria-controls={listId}
+                    aria-label={`${t.feedbackCategoryLabel}: ${t.feedbackCategories[category]}`}
+                    disabled={submitting || submitted}
+                    onClick={() => setDropdownOpen((prev) => !prev)}
                   >
-                    <img
-                      src={arrowForwardIos}
-                      alt=""
-                      width={33}
-                      height={33}
-                      className="filter-chevron__img"
-                    />
-                  </span>
-                </button>
+                    <span className="filter-trigger__text">
+                      {t.feedbackCategories[category]}
+                    </span>
+                    <span
+                      className={`filter-chevron feedback-category__chevron ${
+                        dropdownOpen ? 'filter-chevron--up' : ''
+                      }`}
+                      aria-hidden="true"
+                    >
+                      <img
+                        src={arrowForwardIos}
+                        alt=""
+                        width={33}
+                        height={33}
+                        className="filter-chevron__img"
+                      />
+                    </span>
+                  </button>
 
-                {dropdownOpen && !submitting && !submitted && (
-                  <ul
-                    id={listId}
-                    className="dropdown-panel feedback-category__panel"
-                    role="listbox"
-                    aria-label={t.feedbackCategoryLabel}
+                  {dropdownOpen && !submitting && !submitted && (
+                    <ul
+                      id={listId}
+                      className="dropdown-panel feedback-category__panel"
+                      role="listbox"
+                      aria-label={t.feedbackCategoryLabel}
+                    >
+                      {CATEGORIES.map((item) => {
+                        const isSelected = category === item;
+                        return (
+                          <li key={item} role="presentation">
+                            <button
+                              type="button"
+                              role="option"
+                              aria-selected={isSelected}
+                              className={`dropdown-panel__option ${
+                                isSelected ? 'dropdown-panel__option--selected' : ''
+                              }`}
+                              onClick={() => handleCategoryChange(item)}
+                            >
+                              {t.feedbackCategories[item]}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+
+                {stepIndex > 0 && !submitting && (
+                  <button
+                    type="button"
+                    className="feedback-modal__back"
+                    onClick={() => {
+                      setErrorMsg(null);
+                      setStepIndex((prev) => Math.max(0, prev - 1));
+                    }}
                   >
-                    {CATEGORIES.map((item) => {
-                      const isSelected = category === item;
-                      return (
-                        <li key={item} role="presentation">
-                          <button
-                            type="button"
-                            role="option"
-                            aria-selected={isSelected}
-                            className={`dropdown-panel__option ${
-                              isSelected ? 'dropdown-panel__option--selected' : ''
-                            }`}
-                            onClick={() => handleCategoryChange(item)}
-                          >
-                            {t.feedbackCategories[item]}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                    <svg
+                      className="feedback-modal__back-chevron"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.8"
+                      strokeLinecap="square"
+                      strokeLinejoin="miter"
+                      aria-hidden="true"
+                    >
+                      <path d="M15.5 4.5L8 12L15.5 19.5" />
+                    </svg>
+                    <span>{t.feedbackBack}</span>
+                  </button>
                 )}
               </div>
 
@@ -440,37 +467,12 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
                 />
               </div>
 
-              {turnstileSiteKey && isLastStep && (
-                <div
-                  ref={turnstileContainerRef}
-                  className="feedback-form__turnstile"
-                />
-              )}
-
               <div className="feedback-form__actions">
-                {stepIndex > 0 && !submitting && (
-                  <button
-                    type="button"
-                    className="feedback-modal__back"
-                    onClick={() => {
-                      setErrorMsg(null);
-                      setStepIndex((prev) => Math.max(0, prev - 1));
-                    }}
-                  >
-                    <svg
-                      className="feedback-modal__back-chevron"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.8"
-                      strokeLinecap="square"
-                      strokeLinejoin="miter"
-                      aria-hidden="true"
-                    >
-                      <path d="M15.5 4.5L8 12L15.5 19.5" />
-                    </svg>
-                    <span>{t.feedbackBack}</span>
-                  </button>
+                {turnstileSiteKey && isLastStep && (
+                  <div
+                    ref={turnstileContainerRef}
+                    className="feedback-form__turnstile"
+                  />
                 )}
 
                 <button
