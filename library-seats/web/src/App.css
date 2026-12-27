@@ -2443,7 +2443,10 @@
 }
 
 .feedback-box {
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  min-height: clamp(190px, 40cqi, 232px);
   border: 2px solid var(--ink);
   border-radius: 0;
   background: var(--bg);
@@ -2456,6 +2459,7 @@
 }
 
 .feedback-box__prompt {
+  flex-shrink: 0;
   padding: clamp(8px, 1.8cqi, 11px) clamp(12px, 2.8cqi, 16px);
   border-bottom: 2px solid var(--ink);
   font-size: clamp(14px, 3.2cqi, 18px);
@@ -2466,13 +2470,17 @@
 
 .feedback-form__input-wrap {
   position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
   width: 100%;
 }
 
 .feedback-form__textarea {
   display: block;
+  flex: 1 1 auto;
   width: 100%;
-  min-height: clamp(132px, 28cqi, 178px);
+  min-height: 0;
   max-height: 45svh;
   padding: clamp(10px, 2.2cqi, 14px) clamp(12px, 2.8cqi, 16px) clamp(30px, 6.5cqi, 38px);
   border: none;

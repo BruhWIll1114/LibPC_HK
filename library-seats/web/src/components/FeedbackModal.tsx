@@ -121,12 +121,13 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
     return () => controller.abort();
   }, []);
 
-  // Load Cloudflare Turnstile only when a site key is configured and on final step
+  // Load Cloudflare Turnstile once for the modal and keep it mounted across steps & categories
   useEffect(() => {
-    if (!turnstileSiteKey || submitted || !isLastStep) return;
+    if (!turnstileSiteKey || submitted) return;
 
     let cancelled = false;
     let widgetId: string | null = null;
+    let attachedScript: HTMLScriptElement | null = null;
 
     function renderWidget() {
       if (cancelled || !window.turnstile || !turnstileContainerRef.current) {
@@ -156,18 +157,22 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
         script.defer = true;
         document.head.appendChild(script);
       }
+      attachedScript = script;
       script.addEventListener('load', renderWidget, { once: true });
     }
 
     return () => {
       cancelled = true;
+      if (attachedScript) {
+        attachedScript.removeEventListener('load', renderWidget);
+      }
       setTurnstileToken('');
       turnstileWidgetIdRef.current = null;
       if (widgetId && window.turnstile?.remove) {
         window.turnstile.remove(widgetId);
       }
     };
-  }, [turnstileSiteKey, submitted, isLastStep]);
+  }, [turnstileSiteKey, submitted]);
 
   function handleCategoryChange(nextCategory: FeedbackCategory) {
     setCategory(nextCategory);
@@ -470,7 +475,7 @@ export function FeedbackModal({ locale, onClose }: FeedbackModalProps) {
               </div>
 
               <div className="feedback-form__actions">
-                {turnstileSiteKey && isLastStep && (
+                {turnstileSiteKey && (
                   <div
                     ref={turnstileContainerRef}
                     className="feedback-form__turnstile"

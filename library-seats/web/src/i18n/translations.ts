@@ -285,7 +285,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       other: '其他',
     },
     feedbackQuestions: {
-      bug: ['是如何觸發這問題的？'],
+      bug: [''],
       suggestion: [
         '加入哪些功能會令你覺得更加方便？',
         '這些功能會在什麼時候派上用場？',
@@ -460,7 +460,7 @@ export const MESSAGES: Record<Locale, Messages> = {
       other: 'Other',
     },
     feedbackQuestions: {
-      bug: ['How was this issue triggered?'],
+      bug: [''],
       suggestion: [
         'What features would make this more convenient for you?',
         'When would you use these features?',
